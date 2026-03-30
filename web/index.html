@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OZ - Botanical Network</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background: #fff; 
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Summer Wars Button Container */
+        .btn-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+        }
+
+        #connect-btn {
+            position: relative;
+            padding: 18px 70px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            background: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 100px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        /* The "Scanline" Effect */
+        #connect-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transform: rotate(45deg);
+            transition: all 0.6s;
+            pointer-events: none;
+        }
+
+        /* Hover States */
+        #connect-btn:hover {
+            background: #00E5FF; /* Summer Wars Cyan Shift */
+            box-shadow: 0 20px 50px rgba(0, 229, 255, 0.6);
+            letter-spacing: 6px;
+            transform: scale(1.1) rotateX(10deg);
+        }
+
+        #connect-btn:hover::after {
+            left: 100%;
+            top: 100%;
+        }
+
+        /* The Floating "Login Halo" */
+        .halo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #00E5FF;
+            border-radius: 100px;
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 0;
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+
+        .btn-wrapper:hover .halo {
+            width: 140%;
+            height: 180%;
+            opacity: 0.4;
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        #loading-text {
+            position: absolute;
+            bottom: 50px;
+            width: 100%;
+            text-align: center;
+            color: #4CAF50;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="btn-wrapper">
+        <div class="halo"></div>
+        <button id="connect-btn">INITIATE GROWTH</button>
+    </div>
+    <div id="loading-text">GERMINATING SYSTEM DATA...</div>
+    <script src="sketch.js"></script>
+</body>
+</html>
